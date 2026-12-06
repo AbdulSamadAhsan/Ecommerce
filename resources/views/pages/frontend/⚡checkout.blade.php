@@ -720,7 +720,7 @@ new class extends Component {
             $this->cart = [];
 
             session()->flash('success', 'Order placed successfully.');
-
+ 
             return redirect()->route('customer.orders.show', [
                 'order' => $order->id,
             ]);

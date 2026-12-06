@@ -463,7 +463,7 @@
                 @foreach ($notes as $note)
                     <li>{{ $note }}</li>
                 @endforeach
-
+                    
             </ol>
         @else
             <p>{{ $jobOffer->benefits }}</p>

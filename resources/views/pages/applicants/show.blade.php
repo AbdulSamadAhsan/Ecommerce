@@ -799,6 +799,7 @@ new class extends Component {
                         <h5 class="modal-title" id="applicantPhotoModalLabel">
                             {{ $applicant['full_name'] }}
                         </h5>
+                        
 
                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close">
                         </button>

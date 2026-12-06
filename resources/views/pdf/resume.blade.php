@@ -211,7 +211,7 @@
         <table class="header-table">
             <tr>
                 @php
-                    $photoPath = public_path('storage/candidate/' . $photo);
+                    $photoPath = public_path('storage/applicant/' . $photo);
                 @endphp
                 @if (!empty($photo))
                     <td class="photo-cell">

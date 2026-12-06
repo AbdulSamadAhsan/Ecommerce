@@ -28,6 +28,9 @@ return new class extends Migration
     {
         Schema::table('expense_categories', function (Blueprint $table) {
             //
+
+            $table->dropForeign(['account_id']);
+            $table->dropColumn('account_id');
         });
     }
 };

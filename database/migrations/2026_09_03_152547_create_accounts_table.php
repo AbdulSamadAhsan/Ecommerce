@@ -38,12 +38,13 @@ return new class extends Migration
     ]);
 
     $table->boolean('is_group')
-        ->default(false);
+          ->default(false);
 
     $table->boolean('is_active')
         ->default(true);
 
-    
+      $table->boolean('is_postable')
+          ->default(false);
             $table->timestamps();
         });
     }

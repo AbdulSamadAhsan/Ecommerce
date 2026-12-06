@@ -9,3 +9,4 @@ Route::livewire('/applicantportal', 'pages::frontend.career.applicantportal')->n
 Route::livewire('/applicantauth', 'pages::frontend.career.auth')->name('applicantauth');
 Route::livewire('/applicantportalbackup', 'pages::frontend.career.backup')->name('applicantbackup')->middleware("applicant");
 Route::get("jobapplicationreport",[ApplicationController::class,"report"])->name("jobs.reports")->middleware(["auth"]);
+

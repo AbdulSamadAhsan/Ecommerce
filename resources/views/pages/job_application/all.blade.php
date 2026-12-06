@@ -27,9 +27,7 @@ new class extends Component {
                     $q->where('full_name', 'like', '%' . $this->search . '%')
                         ->orWhere('email', 'like', '%' . $this->search . '%')
                         ->orWhere('phone', 'like', '%' . $this->search . '%')
-                        ->orWhereHas('jobPosting', function ($job) {
-                            $job->where('job_title', 'like', '%' . $this->search . '%');
-                        })
+
                         ->orWhereHas('jobPosting.department', function ($department) {
                             $department->where('name', 'like', '%' . $this->search . '%');
                         });
@@ -214,7 +212,7 @@ new class extends Component {
                                     </a>
                                     <a href="#" class="btn btn-secondary rounded-pill"
                                         wire:click.prevent="downloadApplication({{ $application['id'] }})">
-                                        Download Application
+                                        Download
                                     </a>
 
                                     <button type="button" class="btn btn-sm btn-danger rounded-pill">
