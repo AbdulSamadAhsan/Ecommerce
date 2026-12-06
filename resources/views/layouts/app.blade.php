@@ -393,29 +393,31 @@
         @php
             use Illuminate\Support\Facades\Route;
 
-            function adminRoute($name)
-            {
-                return Route::has($name) ? route($name) : '#';
-            }
+            if (!function_exists('adminRoute')) {
+                function adminRoute($name)
+                {
+                    return Route::has($name) ? route($name) : '#';
+                }
 
-            function activeRoute($pattern)
-            {
-                return request()->routeIs($pattern) ? 'active' : '';
-            }
+                function activeRoute($pattern)
+                {
+                    return request()->routeIs($pattern) ? 'active' : '';
+                }
 
-            function openRoute($pattern)
-            {
-                return request()->routeIs($pattern) ? 'open' : '';
-            }
+                function openRoute($pattern)
+                {
+                    return request()->routeIs($pattern) ? 'open' : '';
+                }
 
-            function showRoute($pattern)
-            {
-                return request()->routeIs($pattern) ? 'show' : '';
-            }
+                function showRoute($pattern)
+                {
+                    return request()->routeIs($pattern) ? 'show' : '';
+                }
 
-            function rotateRoute($pattern)
-            {
-                return request()->routeIs($pattern) ? 'rotate' : '';
+                function rotateRoute($pattern)
+                {
+                    return request()->routeIs($pattern) ? 'rotate' : '';
+                }
             }
         @endphp
         <ul class="nav flex-column">
@@ -914,6 +916,15 @@
                 </li>
             @endcan
 
+            @auth('admin')
+                @can('access')
+                    <li class="nav-item">
+                        <a href="{{ route('admin.inventory-agent') }}" class="nav-link {{ activeRoute('admin.inventory-agent') }}">
+                            <i class="bi bi-robot"></i> Groq inventory agent
+                        </a>
+                    </li>
+                @endcan
+            @endauth
             <li class="nav-item">
                 <a href="{{ adminRoute('stocks.index') }}" class="nav-link {{ activeRoute('stocks.*') }}">
                     <i class="bi bi-arrow-left-right"></i> Stock

@@ -23,7 +23,7 @@ class AuthorizationServiceProvider extends ServiceProvider
         //
 
        Gate::define('access', function (User $user) {
-            return $user->role->name === 'Admin';
+            return $user->role?->name === 'Admin';
         });
     }
 }

@@ -49,22 +49,17 @@ new class extends Component {
         $this->expenses = Expense::sum('amount');
         $this->earning = $this->revenue - $this->expenses;
         $this->low_stock_products = Product::whereColumn('quantity', '<=', 'minimum_stock')->latest()->take(10)->get();
-        $sales = Sale::selectRaw(
-            "
-        DATE_FORMAT(MIN(sales.created_at), '%b %Y') as month,
-        YEAR(sales.created_at) as year,
-        MONTH(sales.created_at) as month_number,
-        SUM(sales.subtotal - sales.discount) as total
-    ",
-        )
+        $sales = Sale::selectRaw('SUBSTR(sales.created_at, 1, 7) as month_key, SUM(sales.subtotal - sales.discount) as total')
+            ->whereNotNull('sales.created_at')
             ->whereHas('orderNumber.shipment', function ($query) {
                 $query->where('status', 'delivered');
             })
-            ->groupBy('year', 'month_number')
-            ->orderBy('year')
-            ->orderBy('month_number')
+            ->groupBy('month_key')
+            ->orderBy('month_key')
             ->get();
-        $this->salesLabels = $sales->pluck('month')->toArray();
+        $this->salesLabels = $sales->map(fn ($sale) =>
+            \Illuminate\Support\Carbon::createFromFormat('!Y-m', $sale->month_key)->format('M Y')
+        )->all();
         $this->salesData = $sales->pluck('total')->toArray();
     }
 };

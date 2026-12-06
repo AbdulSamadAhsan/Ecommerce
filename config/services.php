@@ -14,6 +14,12 @@ return [
     |
     */
 
+    'groq' => [
+        'key' => env('GROQ_API_KEY'),
+        'model' => env('GROQ_MODEL', 'llama-3.3-70b-versatile'),
+        'daily_questions' => max(1, (int) env('GROQ_INVENTORY_DAILY_QUESTIONS', 25)),
+    ],
+
     'postmark' => [
         'key' => env('POSTMARK_API_KEY'),
     ],

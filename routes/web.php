@@ -8,7 +8,8 @@ use App\Http\Controllers\InvoiceController;
 use App\Http\Controllers\ApplicantController;
 use App\Http\Controllers\InterviewEntryPassController;
 
-Auth::routes();
+Auth::routes(['register' => false]);
+Route::get('/register', fn () => redirect()->route('customer.register'))->name('register');
 require __DIR__.'/applicant.php';
 require __DIR__.'/customer.php';
 Route::get('/home', [HomeController::class, 'index'])
@@ -42,6 +43,9 @@ Route::get(
 |--------------------------------------------------------------------------
 */
 
+
+Route::livewire('/admin/inventory-agent', 'pages::admin.inventory-agent')
+    ->middleware(['auth:admin', 'can:access'])->name('admin.inventory-agent');
 
 Route::middleware('auth:admin,employee,deliveryboy,supplier')->group(function () {
    Route::livewire("dashboard", "pages::dashboard")->name('dashboard');

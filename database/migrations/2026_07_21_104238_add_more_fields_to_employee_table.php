@@ -23,21 +23,15 @@ return new class extends Migration
             $table->enum("shift",["morning","evening","night"])->default("morning");
 */
                
-                 $table->time('reporting_time')->nullable(); 
-
-
-         DB::statement("
-        ALTER TABLE employees
-        MODIFY COLUMN status ENUM(
-            'retired',
-            'terminated',
-            'active',
-            'suspended'
-        ) NOT NULL DEFAULT 'active'
-    ");
-        
-        
-            });
+            $table->time('reporting_time')->nullable();
+            $table->string('status')->default('active')->change();
+        });
+        DB::table('employees')->where('status', '1')->update(['status' => 'active']);
+        DB::table('employees')->where('status', '0')->update(['status' => 'suspended']);
+        Schema::table('employees', function (Blueprint $table) {
+            $table->enum('status', ['retired', 'terminated', 'active', 'suspended'])
+                ->default('active')->change();
+        });
     }
 
     /**
