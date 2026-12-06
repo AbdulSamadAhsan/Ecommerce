@@ -165,10 +165,8 @@ new class extends Component {
 
                 $employee = Employee::create([
                     'user_id' => $user->id,
-
                     'department_id' => $this->department_id,
                     'phone' => $this->phone,
-
                     'joining_date' => $this->joining_date,
                     'address' => $this->address,
                     'cnic' => $this->cnic,

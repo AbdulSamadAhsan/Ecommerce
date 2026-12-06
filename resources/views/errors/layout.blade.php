@@ -50,7 +50,7 @@
             <div class="title">
                 @yield('message')
             </div>
-            <a href="{{ url()->previous() }}">Go Back</a>
+        
         </div>
     </div>
 </body>

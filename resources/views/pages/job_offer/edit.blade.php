@@ -441,7 +441,7 @@ new class extends Component {
             |--------------------------------------------------------------------------
             */
 
-            'terms_conditions' => $terms,
+            'terms_conditions' => $this->terms_conditions,
 
             'benefits' => $benefits,
 

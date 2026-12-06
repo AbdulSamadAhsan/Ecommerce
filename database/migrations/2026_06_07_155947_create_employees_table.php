@@ -15,19 +15,10 @@ return new class extends Migration
             $table->id();
    
 $table->string('phone')->nullable();
-
-
-
 $table->date('joining_date')->nullable();
-
-
-
 $table->text('address')->nullable();
-
 $table->string('cnic')->nullable()->unique();
-
 $table->string('photo')->nullable();
-
 $table->boolean('status')->default(true);
 
             
