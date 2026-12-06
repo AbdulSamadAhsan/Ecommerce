@@ -24,3 +24,11 @@ use App\Http\Controllers\OrderReportController;
         Route::livewire('/', 'pages::customers.all')->name('index');
         Route::livewire('/{id}', 'pages::customers.show')->name('show');
     });
+Route::livewire("sales_return","pages::sales.sale_return.all")->name("sales_return.index");
+Route::livewire("sales_return/{id}/edit","pages::sales.sale_return.edit")->name("sales_return.edit");
+Route::livewire("sales_return/{id}/show","pages::sales.sale_return.show")->name("sales_return.show");
+
+Route::livewire('/purchase-returns', 'pages::purchases.returns.all')->name('purchases.returns.index');
+Route::livewire("/purchase-returns/create","pages::purchases.returns.create")->name("purchases.returns.create");
+Route::livewire('/purchase-returns/{id}/show', 'pages::purchases.returns.show')->name('purchases.returns.show');
+Route::livewire('/purchase-returns/{id}/edit', 'pages::purchases.returns.edit')->name('purchases.returns.edit');
